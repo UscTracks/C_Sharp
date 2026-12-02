@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OOP Roadmap in C#</title>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #010d2e 0%, #01278b 50%, #0d3fa6 100%);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .presentation-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        .slide {
+            width: 95%;
+            max-width: 1250px;
+            height: 85vh;
+            background: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+            border-radius: 24px;
+            box-shadow:
+                0 25px 80px rgba(0, 0, 0, 0.25),
+                0 10px 30px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            padding: 35px;
+            display: none;
+            animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 transparent;
+        }
+
+        .slide::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .slide::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .slide::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #94a3b8, #64748b);
+            border-radius: 4px;
+        }
+
+        .slide::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #64748b, #475569);
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        /* Animated Steps - Click to reveal */
+        .animated-steps .step-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease-out;
+        }
+
+        .animated-steps .step-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animated-steps .arrow {
+            opacity: 0;
+            transition: all 0.3s ease-out;
+        }
+
+        .animated-steps .arrow.visible {
+            opacity: 1;
+        }
+
+        .step-hint {
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        .step-hint.hidden {
+            display: none;
+        }
+
+        .slide-logo {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            max-width: 100px;
+            height: auto;
+            padding: 16px;
+        }
+
+        .slide-number {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            padding: 10px 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+            border-radius: 30px;
+            background: #fff;
+            border: 2px solid #01278b;
+            color: #01278b;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            z-index: 1001;
+            backdrop-filter: blur(4px);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #01278b, #2558c4, #4d8bff);
+            background-size: 200% 100%;
+            animation: gradientShift 3s ease infinite;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow:
+                0 0 15px rgba(1, 39, 139, 0.6),
+                0 0 30px rgba(1, 39, 139, 0.3);
+            border-radius: 0 3px 3px 0;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        h1 {
+            font-size: 48px;
+            background: linear-gradient(135deg, #011d6b 0%, #01278b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        h2 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 28px;
+            color: #01278b;
+            margin: 15px 0 10px 0;
+            font-weight: 600;
+        }
+
+        p,
+        li {
+            font-size: 20px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            padding-left: 35px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        ul li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #01278b;
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(1, 39, 139, 0.08) 0%, rgba(1, 29, 107, 0.05) 100%);
+            border-left: 4px solid #01278b;
+            padding: 18px 20px;
+            margin: 15px 0;
+            border-radius: 0 12px 12px 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(1, 39, 139, 0.08);
+        }
+
+        .highlight-box::before {
+            content: '💡';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            opacity: 0.3;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .comparison-table th {
+            background: #01278b;
+            color: white;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            padding: 8px 18px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #011d6b, #01278b, #2558c4);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow:
+                0 20px 40px rgba(1, 39, 139, 0.15),
+                0 8px 16px rgba(0, 0, 0, 0.08);
+            border-color: rgba(1, 39, 139, 0.2);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .visual-element {
+            display: flex;
+            gap: 70px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .shape {
+            color: #01278b;
+            background: #fff;
+            border: 3px solid #01278b;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .shape.rectangle {
+            padding: 15px 35px;
+            border-radius: 8px;
+            font-size: 18px;
+        }
+
+        .shape.oval {
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 18px;
+        }
+
+        .shape.diamond {
+            width: 100px;
+            height: 100px;
+            transform: rotate(45deg);
+        }
+
+        .shape.diamond span {
+            transform: rotate(-45deg);
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .erd-diagram {
+            width: fit-content;
+            max-width: 50%;
+            margin: 0 auto;
+            display: block;
+            height: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 15px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        table th {
+            background: linear-gradient(135deg, #01278b 0%, #011d6b 100%);
+            color: white;
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e9ecef;
+            font-size: 15px;
+            transition: background 0.2s ease;
+        }
+
+        table tr:last-child td {
+            border-bottom: none;
+        }
+
+        table tr:nth-child(even) {
+            background: linear-gradient(135deg, #f5f7ff 0%, #eaefff 100%);
+        }
+
+        table tr:hover td {
+            background: rgba(1, 39, 139, 0.08);
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 120px;
+            z-index: 1000;
+        }
+
+        .controls button {
+            width: 140px;
+            padding: 12px 20px;
+            border-radius: 30px;
+            background: #fff;
+            color: #01278b;
+            border: 1px solid #01278b;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 25px;
+            background: white;
+            color: #01278b;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        button:hover:not(:disabled) {
+            background: #01278b;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        button:focus {
+            outline: 3px solid #01278b;
+            outline-offset: 2px;
+        }
+
+        .toolbar {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+            z-index: 1002;
+        }
+
+        .toolbar button {
+            padding: 10px 18px;
+            font-size: 14px;
+            min-width: auto;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Slide Menu / Jump */
+        .slide-menu {
+            position: fixed;
+            right: 20px;
+            top: 80px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-height: 70vh;
+            overflow-y: auto;
+            z-index: 1003;
+            display: none;
+            width: 280px;
+        }
+
+        .slide-menu.active {
+            display: block;
+        }
+
+        .slide-menu-header {
+            padding: 15px;
+            background: linear-gradient(135deg, #011d6b, #01278b);
+            color: white;
+            border-radius: 12px 12px 0 0;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .slide-menu-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            box-shadow: none;
+        }
+
+        .slide-menu-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e9ecef;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .slide-menu-item:hover {
+            background: #f8f9fa;
+            padding-left: 20px;
+        }
+
+        .slide-menu-item.current {
+            background: #e7f3ff;
+            border-left: 4px solid #01278b;
+            font-weight: 600;
+        }
+
+        /* Search Box */
+        .slide-search {
+            padding: 10px 15px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .slide-search input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .slide-search input:focus {
+            outline: none;
+            border-color: #01278b;
+        }
+
+        /* Laser Pointer */
+        .laser-pointer {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 0, 0, 0.8) 0%, rgba(255, 0, 0, 0.4) 50%, transparent 100%);
+            pointer-events: none;
+            z-index: 9999;
+            display: none;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.8), 0 0 40px rgba(255, 0, 0, 0.5);
+        }
+
+        .laser-pointer.active {
+            display: block;
+        }
+
+        /* Zoom Controls */
+        .zoom-controls {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 1001;
+        }
+
+        .zoom-controls button {
+            padding: 10px;
+            min-width: 44px;
+            font-size: 18px;
+        }
+
+        /* Slide Content Animations */
+        .slide h2,
+        .slide h3 {
+            opacity: 0;
+            animation: slideUp 0.6s ease-out forwards;
+        }
+
+        .slide.active h2 {
+            animation-delay: 0.1s;
+        }
+
+        .slide.active h3 {
+            animation-delay: 0.2s;
+        }
+
+        .slide.active p {
+            animation: slideUp 0.6s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        .slide.active ul {
+            animation: slideUp 0.6s ease-out 0.4s forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Diagram Zoom - Fixed */
+        .slide svg {
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            transform-origin: center center;
+        }
+
+        .slide svg.zoomed {
+            transform: scale(1.8);
+            cursor: zoom-out;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .presentation-container {
+                padding: 10px;
+            }
+
+            .slide {
+                padding: 30px 20px;
+                height: 90vh;
+                width: 95%;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            h3 {
+                font-size: 22px;
+            }
+
+            p,
+            li {
+                font-size: 16px;
+            }
+
+            .icon {
+                font-size: 60px;
+            }
+
+            .subtitle {
+                font-size: 18px;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .card {
+                padding: 10px;
+            }
+
+            .controls {
+                bottom: 15px;
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            button {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+            .toolbar {
+                top: 10px;
+                right: 10px;
+                gap: 5px;
+            }
+
+            .toolbar button {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
+            .slide-menu {
+                width: 90%;
+                right: 5%;
+                top: 60px;
+            }
+
+            .slide-logo {
+                max-width: 100px;
+                top: 8px;
+                right: 10px;
+                padding: 6px;
+            }
+
+            .slide-number {
+                font-size: 14px;
+                padding: 10px 20px;
+                bottom: 15px;
+            }
+
+            .visual-element .shape {
+                margin: 5px;
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+            .diamond {
+                width: 80px;
+                height: 80px;
+                margin: 10px;
+            }
+
+            table th,
+            table td {
+                font-size: 14px;
+                padding: 8px;
+            }
+
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slide {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            .center-content {
+                padding: 40px 0;
+            }
+
+            .slide-logo {
+                max-width: 80px;
+                top: 6px;
+                right: 8px;
+                padding: 4px;
+            }
+
+            .slide-number {
+                bottom: 15px;
+                font-size: 12px;
+                padding: 8px 16px;
+            }
+
+            .controls button {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+        }
+
+        .warning {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border-left: 4px solid #f59e0b;
+            padding: 14px 18px;
+            margin: 10px 0;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.1);
+            position: relative;
+        }
+
+        .warning::before {
+            content: '⚠️';
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            opacity: 0.5;
+        }
+
+        .example-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 2px dashed #3b82f6;
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin: 10px 0;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.08);
+        }
+
+        .example-box::before {
+            content: '📝';
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            font-size: 18px;
+            opacity: 0.5;
+        }
+
+        .definition-box {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 2px solid #0ea5e9;
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin: 10px 0;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(14, 165, 233, 0.1);
+        }
+
+        .definition-box::before {
+            content: '📖';
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            font-size: 18px;
+            opacity: 0.5;
+        }
+
+        .center-content {
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 18px;
+            background: linear-gradient(135deg, #01278b 0%, #011d6b 100%);
+            color: white;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 5px;
+            box-shadow: 0 3px 10px rgba(1, 39, 139, 0.3);
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .badge:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 20px rgba(1, 39, 139, 0.4);
+        }
+
+        .badge.success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 3px 10px rgba(16, 185, 129, 0.3);
+        }
+
+        .badge.warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            box-shadow: 0 3px 10px rgba(245, 158, 11, 0.3);
+        }
+
+        .badge.danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            box-shadow: 0 3px 10px rgba(239, 68, 68, 0.3);
+        }
+
+        ol {
+            counter-reset: item;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ol li {
+            counter-increment: item;
+            padding-left: 45px;
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        ol li:before {
+            content: counter(item);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #01278b;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .simple-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .simple-list li {
+            padding-left: 0;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .simple-list li:before {
+            content: none;
+        }
+
+        /* Fullscreen Button */
+        .fullscreen-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1001;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 0;
+        }
+
+        .fullscreen-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        /* ===== CODE-BOX STYLING (VS Code Dark Theme) ===== */
+        .code-box {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Courier New', monospace;
+            border: 2px solid #3c3c3c;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .code-box pre {
+            margin: 0;
+            padding: 15px 18px;
+            overflow-x: auto;
+            white-space: pre;
+            word-wrap: normal;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* VS Code Dark Theme Syntax Colors */
+        .code-box .keyword,
+        .code-box .kw {
+            color: #569cd6;
+        }
+
+        .code-box .type,
+        .code-box .class-name {
+            color: #4ec9b0;
+        }
+
+        .code-box .string {
+            color: #ce9178;
+        }
+
+        .code-box .number {
+            color: #b5cea8;
+        }
+
+        .code-box .comment {
+            color: #6a9955;
+            font-style: italic;
+        }
+
+        .code-box .method {
+            color: #dcdcaa;
+        }
+
+        .code-box .attribute {
+            color: #9cdcfe;
+        }
+
+        .code-box .operator {
+            color: #d4d4d4;
+        }
+
+        .code-box .preprocessor {
+            color: #c586c0;
+        }
+
+        /* Inline code (outside code-box) */
+        code {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8ecf7 100%);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            color: #7c3aed;
+            font-size: 1rem;
+            border: 1px solid #ddd6fe;
+            font-weight: 500;
+        }
+
+        /* Custom scrollbar for code boxes */
+        .code-box pre::-webkit-scrollbar {
+            height: 6px;
+            background: #1e1e1e;
+        }
+
+        .code-box pre::-webkit-scrollbar-thumb {
+            background: #3c3c3c;
+            border-radius: 3px;
+        }
+
+        .code-box pre::-webkit-scrollbar-thumb:hover {
+            background: #505050;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+            margin: 30px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #7c3aed, #a78bfa, #c4b5fd);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            padding: 18px 24px;
+            margin: 15px 0 15px 40px;
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+            border-left: 4px solid #7c3aed;
+            border-radius: 0 12px 12px 0;
+            position: relative;
+            box-shadow: 0 3px 12px rgba(124, 58, 237, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -50px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+            border-radius: 50%;
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+        }
+
+        .timeline-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.15);
+        }
+
+        .timeline-year {
+            font-weight: 700;
+            color: #7c3aed;
+            font-size: 1.2em;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timeline-year::before {
+            content: '📅';
+            font-size: 1rem;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #e8eaf6 0%, #c5cae9 100%);
+            border-left: 4px solid #3f51b5;
+            padding: 20px 24px;
+            margin: 20px 0;
+            border-radius: 0 12px 12px 0;
+            position: relative;
+            box-shadow: 0 3px 12px rgba(63, 81, 181, 0.12);
+        }
+
+        .info-box::before {
+            content: 'ℹ️';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 22px;
+            opacity: 0.4;
+        }
+
+        .architecture-diagram {
+            background: linear-gradient(180deg, #fafafa 0%, #f5f5f5 100%);
+            border: 2px solid #7c3aed;
+            border-radius: 16px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.1);
+        }
+
+        .diagram-layer {
+            background: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%);
+            border: 2px solid #8b5cf6;
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin: 12px 0;
+            font-weight: 600;
+            color: #6d28d9;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(139, 92, 246, 0.1);
+        }
+
+        .diagram-layer:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.2);
+        }
+
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 20px 0;
+        }
+
+        .pros,
+        .cons {
+            padding: 22px 24px;
+            border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .pros {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border-left: 4px solid #10b981;
+            box-shadow: 0 3px 12px rgba(16, 185, 129, 0.1);
+        }
+
+        .cons {
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            border-left: 4px solid #ef4444;
+            box-shadow: 0 3px 12px rgba(239, 68, 68, 0.1);
+        }
+
+        .pros:hover,
+        .cons:hover {
+            transform: translateY(-3px);
+        }
+
+        .pros:hover {
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.15);
+        }
+
+        .cons:hover {
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.15);
+        }
+
+        .pros h4,
+        .cons h4 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pros h4::before {
+            content: '✅';
+        }
+
+        .cons h4::before {
+            content: '❌';
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border-left: 4px solid #10b981;
+            padding: 20px 24px;
+            margin: 20px 0;
+            border-radius: 0 12px 12px 0;
+            box-shadow: 0 3px 12px rgba(16, 185, 129, 0.1);
+            position: relative;
+        }
+
+        .success-box::before {
+            content: '✅';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            opacity: 0.5;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            border-left: 4px solid #ef4444;
+            padding: 20px 24px;
+            margin: 20px 0;
+            border-radius: 0 12px 12px 0;
+            box-shadow: 0 3px 12px rgba(239, 68, 68, 0.1);
+            position: relative;
+        }
+
+        .warning-box::before {
+            content: '🚫';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            opacity: 0.5;
+        }
+
+        .version-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin: 5px;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(124, 58, 237, 0.3);
+        }
+
+        .lts-badge {
+            background: #4caf50;
+        }
+
+        .current-badge {
+            background: #ff9800;
+        }
+
+        .deprecated-badge {
+            background: #f44336;
+        }
+
+        .memory-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .memory-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            min-width: 300px;
+            flex: 1;
+            max-width: 450px;
+        }
+
+        .memory-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #2558c4;
+        }
+
+        .memory-section-title {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #2558c4;
+        }
+
+        .memory-display {
+            min-height: 400px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            position: relative;
+        }
+
+        .stack-display {
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 8px;
+            align-items: stretch;
+        }
+
+        .heap-display {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            align-content: start;
+        }
+
+        .stack-item,
+        .heap-item {
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stack-item {
+            background: linear-gradient(135deg, #2558c4 0%, #0d3fa6 100%);
+            color: white;
+            border-left: 4px solid #4c51bf;
+        }
+
+        .stack-item.pointer {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            border-left: 4px solid #f97316;
+        }
+
+        .heap-item {
+            background: linear-gradient(135deg, #4d8bff 0%, #f5576c 100%);
+            color: white;
+            border: 2px solid #ec4899;
+            text-align: center;
+        }
+
+        .stack-item:hover,
+        .heap-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .controls-btn {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .remove-btn {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+        }
+
+        .clear-btn {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .item-info {
+            font-size: 0.85em;
+            opacity: 0.9;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #9ca3af;
+            font-style: italic;
+            padding: 40px;
+        }
+
+        .legend {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .legend-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #2558c4;
+        }
+
+        .legend-item {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .pointer-arrow {
+            position: absolute;
+            font-size: 1.2em;
+            margin-left: 8px;
+        }
+
+        .reference-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75em;
+            margin-top: 5px;
+        }
+
+        .connections-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .connection-line {
+            stroke: #fda085;
+            stroke-width: 3;
+            fill: none;
+            stroke-dasharray: 5, 5;
+            animation: dash 20s linear infinite;
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -100;
+            }
+        }
+    </style>
+<style>
+:root{--ink:#20352f;--accent:#176b59;--paper:#fffdf7;--muted:#63766d}body{background:#e8eee8;font-family:Inter,Segoe UI,Arial,sans-serif}.presentation-container{padding:24px 75px 90px;height:100dvh}.slide{width:100%;max-width:1180px;height:100%;padding:36px 44px;background:var(--paper);border:1px solid #d7e0d7;border-radius:10px;box-shadow:0 12px 36px #233d2812;border-top:7px solid var(--accent)}h1{background:none;-webkit-text-fill-color:var(--ink);color:var(--ink);font-size:54px;letter-spacing:-2px;line-height:1.12}h2{color:var(--ink);font-size:34px;border-bottom:1px solid #d8e1d8;padding-bottom:18px}h3{color:var(--accent);font-size:24px}p,li{color:#394c43;font-size:18px;line-height:1.65}.subtitle{color:var(--muted)}.cover-mark{font-size:70px;font-weight:800;color:#176b59;letter-spacing:-5px;margin-bottom:32px}.cover-mark span{color:#b98b46}.eyebrow{letter-spacing:3px;font-size:13px;color:#63766d;font-weight:700;margin-bottom:20px}.center-content{padding:70px 10px}.card{border:1px solid #dce4db;background:#f8faf5;border-radius:9px;box-shadow:none}.card:hover{transform:none;box-shadow:none}.highlight-box,.definition-box,.example-box{background:#eef5ee;border:1px solid #d3e4d8;border-left:4px solid #176b59;box-shadow:none;border-radius:6px}.warning{background:#fff4dd;border-left-color:#b98b46}table th,.comparison-table th{background:#234e42}table tr:nth-child(even){background:#f0f4ee}ul li:before{color:#176b59}.badge,ol li:before{background:#176b59}.progress-fill{background:#176b59;box-shadow:none}.progress-bar{background:#d1ddd4}.controls{bottom:18px;gap:120px}.slide-number{bottom:18px;border:1px solid #c9d7cb;color:#234e42;box-shadow:none}.controls button,button{color:#234e42;background:#fffdf7;border:1px solid #c9d7cb;border-radius:7px;box-shadow:none}.controls button:hover:not(:disabled),button:hover:not(:disabled){background:#176b59;color:white}.toolbar{right:12px}.slide-menu-header{background:#234e42}.slide-menu-item.current{border-left-color:#176b59;background:#e8f2e9}.reference-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:22px}.reference-index h3{grid-column:1/-1}.reference-index button{text-align:left;padding:10px 12px;font-size:14px}.animated-steps .step-item,.animated-steps .arrow{opacity:1;transform:none}.step-hint{display:none!important}.slide h2,.slide h3,.slide.active p,.slide.active ul{animation:none;opacity:1}.slide.active{animation:none}.code-box{border-radius:8px;border:1px solid #35443e}.fullscreen-btn{border-radius:8px}@media(max-width:768px){.presentation-container{padding:45px 8px 75px}.slide{padding:20px;height:100%}h1{font-size:34px;letter-spacing:-1px}h2{font-size:25px}.cover-mark{font-size:48px}.center-content{padding:35px 0}.reference-index{grid-template-columns:1fr}.toolbar{right:8px;top:5px;flex-direction:row}.controls{gap:90px;flex-wrap:nowrap}.controls button{width:auto}.slide-number{width:70px}.zoom-controls{display:none}}
+</style></head>
+<body>
+<!-- Progress Bar -->
+<div class="progress-bar">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+<div class="presentation-container">
+<div class="slide active">
+<div class="center-content"><div class="cover-mark">C# <span> / </span> OOP</div><div class="eyebrow">ROADMAP / PHASE 1 &amp; 2</div>
+<h1>OOP Roadmap in C#</h1>
+<p class="subtitle">Classes &amp; Objects • The Four Pillars • Interfaces</p>
+</div>
+</div>
+
+<div class="slide">
+<h2>Roadmap</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><h3>Phase 1 — Class &amp; Object Basics</h3><ul><li>1 · Class &amp; Object</li><li>2 · Fields vs Properties</li><li>3 · Methods</li><li>4 · Constructors</li><li>5 · Static vs Instance</li></ul></div>
+<div class="step-item" style="margin-top:12px"><h3>Phase 2 — The Four Pillars of OOP</h3><ul><li>6 · Encapsulation</li><li>7 · Abstraction</li><li>8 · Interfaces</li></ul></div>
+<div class="step-item" style="margin-top:12px"><div class="reference-index"><h3>Jump to any topic</h3><button onclick="showSlide(2)">01  Class &amp; Object</button><button onclick="showSlide(6)">02  Fields vs Properties</button><button onclick="showSlide(10)">03  Methods</button><button onclick="showSlide(14)">04  Constructors</button><button onclick="showSlide(18)">05  Static vs Instance</button><button onclick="showSlide(22)">06  Encapsulation</button><button onclick="showSlide(26)">07  Abstraction</button><button onclick="showSlide(30)">08  Interfaces</button></div></div>
+</div>
+</div>
+
+<div class="slide">
+<h2>1 · Class &amp; Object</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><div class="definition-box"><p>A <strong>class</strong> is a blueprint that describes what something has and does. An <strong>object</strong> is one real thing built from that blueprint.</p></div></div>
+<div class="step-item" style="margin-top:12px"><div class="highlight-box"><p style="margin:0">🏠 Blueprint of a house = class. Each house built from it = object.</p></div></div>
+<div class="step-item" style="margin-top:12px"><div class="code-box"><pre><span class="keyword">class</span> <span class="type">Car</span>                  <span class="comment">// creating a class</span>
+{
+    <span class="keyword">public</span> <span class="keyword">string</span> <span class="type">Brand</span>;
+    <span class="keyword">public</span> <span class="keyword">int</span> <span class="type">Year</span>;
+}
+
+<span class="type">Car</span> c1 = <span class="keyword">new</span> <span class="type">Car</span>();        <span class="comment">// creating an object with new</span></pre></div></div>
+</div>
+</div>
+
+<div class="slide">
+<h2>Working with Objects</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><h3>Using an Object</h3><div class="code-box"><pre><span class="type">Car</span> c1 = <span class="keyword">new</span> <span class="type">Car</span>();
+c1.<span class="type">Brand</span> = <span class="string">"Toyota"</span>;       <span class="comment">// use the dot to reach members</span>
+c1.<span class="type">Year</span> = <span class="number">2022</span>;
+<span class="type">Console</span>.<span class="type">WriteLine</span>(c1.<span class="type">Brand</span>);   <span class="comment">// Output: Toyota</span></pre></div></div>
+<div class="step-item" style="margin-top:12px"><h3>Object Initializer</h3><div class="code-box"><pre><span class="type">Car</span> c2 = <span class="keyword">new</span> <span class="type">Car</span> { <span class="type">Brand</span> = <span class="string">"BMW"</span>, <span class="type">Year</span> = <span class="number">2024</span> };   <span class="comment">// object initializer</span></pre></div></div>
+<div class="step-item" style="margin-top:12px"><h3>Class vs Object</h3><table class="comparison-table"><tr><th>Class</th><th>Object</th></tr><tr><td>Blueprint / definition</td><td>Real instance in memory</td></tr><tr><td>Written once</td><td>Created many times with <code>new</code></td></tr><tr><td>No data of its own</td><td>Holds its own data</td></tr></table></div>
+</div>
+</div>
+
+<div class="slide">
+<h2>1 · Key Notes — Class &amp; Object</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><ul><li>A class is a <strong>reference type</strong>: the variable holds an address, the object lives on the heap</li><li>Copying a variable (<code>b = a</code>) copies the address, so both point to the <b>same</b> object</li><li>A variable that points to nothing is <code>null</code>; using it throws <code>NullReferenceException</code></li><li>Naming: classes in <b>PascalCase</b> (<code>CarOwner</code>)</li></ul></div>
+<div class="step-item" style="margin-top:12px"><div class="highlight-box"><p style="margin:0">Many objects, one class: change one object and the others are untouched.</p></div></div>
+</div>
+</div>
+<div class="slide">
+<h2>1 · Quiz — Class &amp; Object</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><h3>Q1. Which keyword creates an object?</h3><p>A) class &nbsp; B) new &nbsp; C) this</p><details onclick="event.stopPropagation()" style="margin:6px 0 14px"><summary style="cursor:pointer;color:#176b59;font-weight:700">Show answer</summary><p><b>B</b> — <code>new</code> allocates the object and calls its constructor.</p></details></div>
+<div class="step-item" style="margin-top:12px"><h3>Q2. <code>Car a = new Car(); Car b = a; b.Year = 2000;</code> What is <code>a.Year</code>?</h3><p>A) 0 &nbsp; B) 2000 &nbsp; C) Error</p><details onclick="event.stopPropagation()" style="margin:6px 0 14px"><summary style="cursor:pointer;color:#176b59;font-weight:700">Show answer</summary><p><b>B</b> — both variables reference the same object.</p></details></div>
+</div>
+</div>
+<div class="slide">
+<h2>2 · Fields vs Properties</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><div class="definition-box"><p>A <strong>field</strong> is a plain variable inside a class. A <strong>property</strong> is a controlled doorway to a field: reading and writing go through code.</p></div></div>
+<div class="step-item" style="margin-top:12px"><table class="comparison-table"><tr><th>Field</th><th>Property</th></tr><tr><td>Stores the data directly</td><td>Exposes data through get / set</td></tr><tr><td>Usually <code>private</code></td><td>Usually <code>public</code></td></tr><tr><td>No checks possible</td><td>Can validate or restrict</td></tr></table></div>
+<div class="step-item" style="margin-top:12px"><div class="code-box"><pre><span class="keyword">class</span> <span class="type">Student</span>
+{
+    <span class="keyword">private</span> <span class="keyword">int</span> age;                       <span class="comment">// field</span>
+    <span class="keyword">public</span> <span class="keyword">string</span> <span class="type">Name</span> { <span class="keyword">get</span>; <span class="keyword">set</span>; }       <span class="comment">// auto-implemented property</span>
+}</pre></div></div>
+</div>
+</div>
+
+<div class="slide">
+<h2>Getters, Setters &amp; Validation</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><h3>Custom get / set</h3><div class="code-box"><pre><span class="keyword">public</span> <span class="keyword">int</span> <span class="type">Age</span>
+{
+    <span class="keyword">get</span> { <span class="keyword">return</span> age; }
+    <span class="keyword">set</span>
+    {
+        <span class="keyword">if</span> (<span class="keyword">value</span> &gt;= <span class="number">0</span>)        <span class="comment">// validation inside the property</span>
+            age = <span class="keyword">value</span>;
+    }
+}</pre></div></div>
+<div class="step-item" style="margin-top:12px"><h3>Read-Only Properties</h3><div class="code-box"><pre><span class="keyword">public</span> <span class="keyword">int</span> <span class="type">Id</span> { <span class="keyword">get</span>; }                  <span class="comment">// read-only (set in constructor)</span>
+<span class="keyword">public</span> <span class="keyword">int</span> <span class="type">Score</span> { <span class="keyword">get</span>; <span class="keyword">private</span> <span class="keyword">set</span>; }  <span class="comment">// only the class can change it</span></pre></div></div>
+<div class="step-item" style="margin-top:12px"><div class="highlight-box"><p style="margin:0">🔑 <code>value</code> is the keyword that holds whatever the caller assigned.</p></div></div>
+</div>
+</div>
+
+<div class="slide">
+<h2>2 · Key Notes — Fields vs Properties</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><ul><li>Naming: fields <code>_camelCase</code>, properties <b>PascalCase</b></li><li>A property is compiled into <code>get</code> / <code>set</code> methods</li><li>Short form: <code>public int Double =&gt; x * 2;</code> (expression-bodied)</li><li><code>init</code> setter: assign only at creation, then read-only</li><li>Unassigned fields get defaults: 0, false, null</li></ul></div>
+<div class="step-item" style="margin-top:12px"><div class="highlight-box"><p style="margin:0">Rule of thumb: fields private, properties public.</p></div></div>
+</div>
+</div>
+<div class="slide">
+<h2>2 · Quiz — Fields vs Properties</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><h3>Q1. Which property can be read from anywhere but changed only inside the class?</h3><p>A) { get; private set; } &nbsp; B) { set; } &nbsp; C) { private get; }</p><details onclick="event.stopPropagation()" style="margin:6px 0 14px"><summary style="cursor:pointer;color:#176b59;font-weight:700">Show answer</summary><p><b>A</b>.</p></details></div>
+<div class="step-item" style="margin-top:12px"><h3>Q2. Inside a <code>set</code>, what does <code>value</code> hold?</h3><p>A) Old value &nbsp; B) The assigned value &nbsp; C) The property name</p><details onclick="event.stopPropagation()" style="margin:6px 0 14px"><summary style="cursor:pointer;color:#176b59;font-weight:700">Show answer</summary><p><b>B</b>.</p></details></div>
+</div>
+</div>
+<div class="slide">
+<h2>3 · Methods</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><div class="definition-box"><p>A <strong>method</strong> is a named block of code that performs one task and can be called whenever needed.</p></div></div>
+<div class="step-item" style="margin-top:12px"><h3>Parameters, Arguments &amp; Return</h3><div class="code-box"><pre><span class="keyword">static</span> <span class="keyword">int</span> <span class="type">Add</span>(<span class="keyword">int</span> a, <span class="keyword">int</span> b)    <span class="comment">// a, b = parameters</span>
+{
+    <span class="keyword">return</span> a + b;               <span class="comment">// return type is int</span>
+}
+
+<span class="keyword">int</span> r = <span class="type">Add</span>(<span class="number">3</span>, <span class="number">4</span>);              <span class="comment">// 3, 4 = arguments</span></pre></div></div>
+<div class="step-item" style="margin-top:12px"><table class="comparison-table"><tr><th>void</th><th>Returns a value</th></tr><tr><td>Does work, gives nothing back</td><td>Gives a result to the caller</td></tr><tr><td><code>void Print()</code></td><td><code>int Add()</code></td></tr></table></div>
+</div>
+</div>
+
+<div class="slide">
+<h2>Scope &amp; Overloading</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><h3>Local Variables vs Fields / Method Scope</h3><div class="code-box"><pre><span class="keyword">class</span> <span class="type">Counter</span>
+{
+    <span class="keyword">int</span> total = <span class="number">0</span>;               <span class="comment">// field: lives with the object</span>
+    <span class="keyword">void</span> <span class="type">Add</span>(<span class="keyword">int</span> n)
+    {
+        <span class="keyword">int</span> temp = n * <span class="number">2</span>;        <span class="comment">// local: exists only inside Add</span>
+        total += temp;
+    }
+}</pre></div></div>
+<div class="step-item" style="margin-top:12px"><h3>Method Overloading</h3><div class="code-box"><pre><span class="keyword">void</span> <span class="type">Print</span>(<span class="keyword">int</span> x)    { }
+<span class="keyword">void</span> <span class="type">Print</span>(<span class="keyword">string</span> s) { }
+<span class="keyword">void</span> <span class="type">Print</span>(<span class="keyword">int</span> x, <span class="keyword">int</span> y) { }     <span class="comment">// same name, different parameters</span></pre></div></div>
+<div class="step-item" style="margin-top:12px"><div class="highlight-box"><p style="margin:0">🔑 A variable is visible only inside the braces where it was declared.</p></div></div>
+</div>
+</div>
+
+<div class="slide">
+<h2>3 · Key Notes — Methods</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><ul><li>Arguments are passed <b>by value</b> by default (a copy); use <code>ref</code> / <code>out</code> to pass by reference</li><li>Optional parameter: <code>void Hi(string n = "Guest")</code></li><li>Named arguments: <code>Hi(n: "Ali")</code></li><li>Short form: <code>int Sq(int x) =&gt; x * x;</code></li><li>One method = one job; keep it short</li></ul></div>
+<div class="step-item" style="margin-top:12px"><div class="highlight-box"><p style="margin:0">Overloading is decided by parameters only, not by the return type.</p></div></div>
+</div>
+</div>
+<div class="slide">
+<h2>3 · Quiz — Methods</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><h3>Q1. A method that returns nothing uses…</h3><p>A) void &nbsp; B) null &nbsp; C) empty</p><details onclick="event.stopPropagation()" style="margin:6px 0 14px"><summary style="cursor:pointer;color:#176b59;font-weight:700">Show answer</summary><p><b>A</b>.</p></details></div>
+<div class="step-item" style="margin-top:12px"><h3>Q2. Method overloading means…</h3><p>A) Same name, different parameters &nbsp; B) Same name and parameters &nbsp; C) Different names</p><details onclick="event.stopPropagation()" style="margin:6px 0 14px"><summary style="cursor:pointer;color:#176b59;font-weight:700">Show answer</summary><p><b>A</b>.</p></details></div>
+</div>
+</div>
+<div class="slide">
+<h2>4 · Constructors</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><div class="definition-box"><p>A <strong>constructor</strong> is a special method that runs automatically when an object is created. It has the <strong>class name</strong> and <strong>no return type</strong>.</p></div></div>
+<div class="step-item" style="margin-top:12px"><h3>Default, Parameterized &amp; Overloaded</h3><div class="code-box"><pre><span class="keyword">class</span> <span class="type">Player</span>
+{
+    <span class="keyword">public</span> <span class="keyword">string</span> <span class="type">Name</span>;
+    <span class="keyword">public</span> <span class="keyword">int</span> <span class="type">Level</span>;
+
+    <span class="keyword">public</span> <span class="type">Player</span>() { <span class="type">Level</span> = <span class="number">1</span>; }                  <span class="comment">// default</span>
+    <span class="keyword">public</span> <span class="type">Player</span>(<span class="keyword">string</span> name) { <span class="type">Name</span> = name; <span class="type">Level</span> = <span class="number">1</span>; }   <span class="comment">// parameterized</span>
+    <span class="keyword">public</span> <span class="type">Player</span>(<span class="keyword">string</span> name, <span class="keyword">int</span> level) { <span class="type">Name</span> = name; <span class="type">Level</span> = level; }  <span class="comment">// overloading</span>
+}</pre></div></div>
+<div class="step-item" style="margin-top:12px"><div class="highlight-box"><p style="margin:0">If you write no constructor, C# gives you an empty default one.</p></div></div>
+</div>
+</div>
+
+<div class="slide">
+<h2>Chaining, this &amp; vs Method</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><h3>Constructor Chaining &amp; this</h3><div class="code-box"><pre><span class="keyword">public</span> <span class="type">Player</span>(<span class="keyword">string</span> name) : <span class="keyword">this</span>(name, <span class="number">1</span>) { }    <span class="comment">// chaining</span>
+
+<span class="keyword">public</span> <span class="type">Player</span>(<span class="keyword">string</span> name, <span class="keyword">int</span> level)
+{
+    <span class="keyword">this</span>.<span class="type">Name</span> = name;      <span class="comment">// this = the current object</span>
+    <span class="keyword">this</span>.<span class="type">Level</span> = level;
+}</pre></div></div>
+<div class="step-item" style="margin-top:12px"><table class="comparison-table"><tr><th>Constructor</th><th>Method</th></tr><tr><td>Same name as class</td><td>Any name</td></tr><tr><td>No return type</td><td>Has a return type or void</td></tr><tr><td>Runs once, on <code>new</code></td><td>Runs whenever called</td></tr></table></div>
+</div>
+</div>
+
+<div class="slide">
+<h2>4 · Key Notes — Constructors</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><ul><li>Define any constructor and the free default one <b>disappears</b></li><li>A <code>private</code> constructor blocks outside creation (used in singletons)</li><li><code>readonly</code> fields can be set only in a constructor</li><li>Child constructors call the parent with <code>: base(...)</code></li><li>Field initializers run <b>before</b> the constructor body</li></ul></div>
+<div class="step-item" style="margin-top:12px"><div class="highlight-box"><p style="margin:0">Constructor job: make sure the object is valid from its first moment.</p></div></div>
+</div>
+</div>
+<div class="slide">
+<h2>4 · Quiz — Constructors</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><h3>Q1. A constructor's return type is…</h3><p>A) void &nbsp; B) The class name &nbsp; C) None is written</p><details onclick="event.stopPropagation()" style="margin:6px 0 14px"><summary style="cursor:pointer;color:#176b59;font-weight:700">Show answer</summary><p><b>C</b> — constructors have no return type.</p></details></div>
+<div class="step-item" style="margin-top:12px"><h3>Q2. <code>: this(name, 1)</code> does what?</h3><p>A) Calls another constructor of the same class &nbsp; B) Calls the parent &nbsp; C) Makes a copy</p><details onclick="event.stopPropagation()" style="margin:6px 0 14px"><summary style="cursor:pointer;color:#176b59;font-weight:700">Show answer</summary><p><b>A</b> — constructor chaining.</p></details></div>
+</div>
+</div>
+<div class="slide">
+<h2>5 · Static vs Instance</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><div class="definition-box"><p><strong>Instance</strong> members belong to each object. <strong>Static</strong> members belong to the class itself and are shared by everyone.</p></div></div>
+<div class="step-item" style="margin-top:12px"><div class="code-box"><pre><span class="keyword">class</span> <span class="type">Ticket</span>
+{
+    <span class="keyword">public</span> <span class="keyword">int</span> <span class="type">Number</span>;                 <span class="comment">// instance: one per ticket</span>
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">int</span> <span class="type">Issued</span> = <span class="number">0</span>;      <span class="comment">// static field: one for all</span>
+
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="type">Reset</span>() { <span class="type">Issued</span> = <span class="number">0</span>; }   <span class="comment">// static method</span>
+}
+
+<span class="type">Ticket</span>.<span class="type">Issued</span>++;      <span class="comment">// reached through the class name</span></pre></div></div>
+</div>
+</div>
+
+<div class="slide">
+<h2>Static Classes &amp; When to Use</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><h3>Static Class &amp; Static Constructor</h3><div class="code-box"><pre><span class="keyword">static</span> <span class="keyword">class</span> <span class="type">MathTools</span>
+{
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">int</span> <span class="type">Square</span>(<span class="keyword">int</span> x) { <span class="keyword">return</span> x * x; }
+    <span class="keyword">static</span> <span class="type">MathTools</span>() { }      <span class="comment">// static constructor: runs once, automatically</span>
+}
+<span class="keyword">int</span> s = <span class="type">MathTools</span>.<span class="type">Square</span>(<span class="number">5</span>);    <span class="comment">// no object needed</span></pre></div></div>
+<div class="step-item" style="margin-top:12px"><table class="comparison-table"><tr><th>Static</th><th>Instance</th></tr><tr><td>Called on the class</td><td>Called on an object</td></tr><tr><td>Shared data</td><td>Own data per object</td></tr><tr><td>Cannot use <code>this</code></td><td>Can use <code>this</code></td></tr></table></div>
+<div class="step-item" style="margin-top:12px"><div class="highlight-box"><p style="margin:0">✅ Use static for helpers and shared counters. ❌ Not for data that differs per object.</p></div></div>
+</div>
+</div>
+
+<div class="slide">
+<h2>5 · Key Notes — Static vs Instance</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><ul><li>Static members are created once per class and live for the whole program</li><li>Static code cannot touch instance members directly (no object exists)</li><li>Familiar statics: <code>Console.WriteLine</code>, <code>Math.Sqrt</code></li><li>Static state is shared: be careful with changing it</li><li>Static classes cannot be instantiated or inherited</li></ul></div>
+<div class="step-item" style="margin-top:12px"><div class="highlight-box"><p style="margin:0">Ask: does this belong to one object or to the idea as a whole?</p></div></div>
+</div>
+</div>
+<div class="slide">
+<h2>5 · Quiz — Static vs Instance</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><h3>Q1. How many copies of a static field exist?</h3><p>A) One per object &nbsp; B) One shared &nbsp; C) None</p><details onclick="event.stopPropagation()" style="margin:6px 0 14px"><summary style="cursor:pointer;color:#176b59;font-weight:700">Show answer</summary><p><b>B</b>.</p></details></div>
+<div class="step-item" style="margin-top:12px"><h3>Q2. How do you call a static method?</h3><p>A) Through an object &nbsp; B) Through the class name &nbsp; C) Through this</p><details onclick="event.stopPropagation()" style="margin:6px 0 14px"><summary style="cursor:pointer;color:#176b59;font-weight:700">Show answer</summary><p><b>B</b>.</p></details></div>
+</div>
+</div>
+<div class="slide">
+<h2>6 · Encapsulation</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><div class="definition-box"><p><strong>Encapsulation</strong> = bundle data with its methods and <strong>protect the data</strong> from direct outside access.</p></div></div>
+<div class="step-item" style="margin-top:12px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:15px"><div><h3>❌ Problem</h3><div class="code-box"><pre>acc.<span class="type">Balance</span> = -<span class="number">500</span>;   <span class="comment">// direct access breaks rules</span></pre></div></div><div><h3>✅ Solution</h3><div class="code-box"><pre>acc.<span class="type">Withdraw</span>(<span class="number">500</span>);   <span class="comment">// rules checked inside</span></pre></div></div></div></div>
+<div class="step-item" style="margin-top:12px"><table class="comparison-table"><tr><th>Modifier</th><th>Visible to</th></tr><tr><td><code>public</code></td><td>Everyone</td></tr><tr><td><code>private</code></td><td>Same class only</td></tr><tr><td><code>protected</code></td><td>Class and its children</td></tr><tr><td><code>internal</code></td><td>Same project</td></tr></table></div>
+</div>
+</div>
+
+<div class="slide">
+<h2>Protecting the Data</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><h3>Properties + Validation + Read-Only</h3><div class="code-box"><pre><span class="keyword">class</span> <span class="type">Account</span>
+{
+    <span class="keyword">private</span> <span class="keyword">decimal</span> balance;                     <span class="comment">// protected</span>
+    <span class="keyword">public</span> <span class="keyword">decimal</span> <span class="type">Balance</span> { <span class="keyword">get</span> { <span class="keyword">return</span> balance; } }   <span class="comment">// read-only to others</span>
+
+    <span class="keyword">public</span> <span class="keyword">decimal</span> <span class="type">Limit</span>
+    {
+        <span class="keyword">get</span> { <span class="keyword">return</span> limit; }
+        <span class="keyword">set</span> { <span class="keyword">if</span> (<span class="keyword">value</span> &gt; <span class="number">0</span>) limit = <span class="keyword">value</span>; }    <span class="comment">// validation</span>
+    }
+    <span class="keyword">private</span> <span class="keyword">decimal</span> limit;
+}</pre></div></div>
+<div class="step-item" style="margin-top:12px"><div class="highlight-box"><p style="margin:0">🔑 private data, public properties/methods, rules inside.</p></div></div>
+</div>
+</div>
+
+<div class="slide">
+<h2>6 · Key Notes — Encapsulation</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><ul><li>Defaults: class members are <b>private</b>, top-level classes are <b>internal</b></li><li>Avoid public fields; expose properties</li><li>Internals can change without breaking code that uses the class</li><li><code>init</code> or private set gives safe, read-only data</li></ul></div>
+<div class="step-item" style="margin-top:12px"><div class="highlight-box"><p style="margin:0">Encapsulation protects <b>data</b>; abstraction hides <b>complexity</b>.</p></div></div>
+</div>
+</div>
+<div class="slide">
+<h2>6 · Quiz — Encapsulation</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><h3>Q1. Which modifier hides a member from every other class?</h3><p>A) public &nbsp; B) internal &nbsp; C) private</p><details onclick="event.stopPropagation()" style="margin:6px 0 14px"><summary style="cursor:pointer;color:#176b59;font-weight:700">Show answer</summary><p><b>C</b>.</p></details></div>
+<div class="step-item" style="margin-top:12px"><h3>Q2. Why validate inside a setter?</h3><p>A) Faster code &nbsp; B) Keep the object always valid &nbsp; C) Shorter code</p><details onclick="event.stopPropagation()" style="margin:6px 0 14px"><summary style="cursor:pointer;color:#176b59;font-weight:700">Show answer</summary><p><b>B</b>.</p></details></div>
+</div>
+</div>
+<div class="slide">
+<h2>7 · Abstraction</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><div class="definition-box"><p><strong>Abstraction</strong> = show <em>what</em> an object does, hide <em>how</em>. Abstract classes define a shared outline that children must complete.</p></div></div>
+<div class="step-item" style="margin-top:12px"><div class="code-box"><pre><span class="keyword">abstract</span> <span class="keyword">class</span> <span class="type">Shape</span>
+{
+    <span class="keyword">public</span> <span class="keyword">abstract</span> <span class="keyword">double</span> <span class="type">Area</span>();        <span class="comment">// abstract: no body, children must implement</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="type">Show</span>()                    <span class="comment">// concrete: has a body</span>
+    {
+        <span class="type">Console</span>.<span class="type">WriteLine</span>(<span class="type">Area</span>());
+    }
+}</pre></div></div>
+</div>
+</div>
+
+<div class="slide">
+<h2>Abstract vs Normal Class</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><h3>Completing the Outline</h3><div class="code-box"><pre><span class="keyword">class</span> <span class="type">Circle</span> : <span class="type">Shape</span>
+{
+    <span class="keyword">public</span> <span class="keyword">override</span> <span class="keyword">double</span> <span class="type">Area</span>() { <span class="keyword">return</span> <span class="number">3</span>.<span class="number">14</span> * <span class="number">5</span> * <span class="number">5</span>; }
+}
+<span class="comment">// Shape s = new Shape();   // error: cannot create an abstract class</span>
+<span class="type">Shape</span> c = <span class="keyword">new</span> <span class="type">Circle</span>();
+c.<span class="type">Show</span>();</pre></div></div>
+<div class="step-item" style="margin-top:12px"><table class="comparison-table"><tr><th>Abstract Class</th><th>Normal Class</th></tr><tr><td>Cannot use <code>new</code> on it</td><td>Can create objects</td></tr><tr><td>May have abstract methods (no body)</td><td>All methods have bodies</td></tr><tr><td>Meant to be inherited</td><td>Used directly or inherited</td></tr></table></div>
+</div>
+</div>
+
+<div class="slide">
+<h2>7 · Key Notes — Abstraction</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><ul><li>Abstract classes can have fields, constructors and concrete methods</li><li>Every abstract member must be <code>override</code>n by a non-abstract child</li><li><code>sealed</code> stops further inheritance</li><li>Abstraction (design level) differs from encapsulation (protecting data)</li></ul></div>
+<div class="step-item" style="margin-top:12px"><div class="highlight-box"><p style="margin:0">Think “template with blanks that children fill in”.</p></div></div>
+</div>
+</div>
+<div class="slide">
+<h2>7 · Quiz — Abstraction</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><h3>Q1. Can you write <code>new Shape()</code> if Shape is abstract?</h3><p>A) Yes &nbsp; B) No &nbsp; C) Only inside Main</p><details onclick="event.stopPropagation()" style="margin:6px 0 14px"><summary style="cursor:pointer;color:#176b59;font-weight:700">Show answer</summary><p><b>B</b>.</p></details></div>
+<div class="step-item" style="margin-top:12px"><h3>Q2. An abstract method has…</h3><p>A) A body &nbsp; B) No body &nbsp; C) Only a return</p><details onclick="event.stopPropagation()" style="margin:6px 0 14px"><summary style="cursor:pointer;color:#176b59;font-weight:700">Show answer</summary><p><b>B</b> — children must implement it.</p></details></div>
+</div>
+</div>
+<div class="slide">
+<h2>8 · Interfaces</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><div class="definition-box"><p>An <strong>interface</strong> is a contract: it lists the members a class promises to provide, with no implementation.</p></div></div>
+<div class="step-item" style="margin-top:12px"><h3>Contract &amp; Implementation</h3><div class="code-box"><pre><span class="keyword">interface</span> <span class="type">IPayable</span>
+{
+    <span class="keyword">void</span> <span class="type">Pay</span>(<span class="keyword">decimal</span> amount);       <span class="comment">// contract: no body</span>
+}
+
+<span class="keyword">class</span> <span class="type">CardPayment</span> : <span class="type">IPayable</span>        <span class="comment">// implementation</span>
+{
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="type">Pay</span>(<span class="keyword">decimal</span> amount) { <span class="type">Console</span>.<span class="type">WriteLine</span>(<span class="string">"Card "</span> + amount); }
+}</pre></div></div>
+<div class="step-item" style="margin-top:12px"><h3>Multiple Interfaces</h3><div class="code-box"><pre><span class="keyword">class</span> <span class="type">Robot</span> : <span class="type">IMovable</span>, <span class="type">ISpeakable</span> { }   <span class="comment">// multiple interfaces</span></pre></div></div>
+</div>
+</div>
+
+<div class="slide">
+<h2>Interface vs Abstract Class</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><table class="comparison-table"><tr><th>Interface</th><th>Abstract Class</th></tr><tr><td>Pure contract</td><td>Contract + shared code</td></tr><tr><td>A class can use many</td><td>A class can inherit one</td></tr><tr><td>“Can do” (Payable)</td><td>“Is a” (Shape)</td></tr></table></div>
+<div class="step-item" style="margin-top:12px"><h3>Using Interfaces in Practice</h3><div class="code-box"><pre><span class="keyword">void</span> <span class="type">Checkout</span>(<span class="type">IPayable</span> method)      <span class="comment">// works with any payment type</span>
+{
+    method.<span class="type">Pay</span>(<span class="number">100</span>);
+}
+<span class="type">Checkout</span>(<span class="keyword">new</span> <span class="type">CardPayment</span>());</pre></div></div>
+<div class="step-item" style="margin-top:12px"><div class="highlight-box"><p style="margin:0">✅ Interface: unrelated classes share an ability. ✅ Abstract class: related classes share code and structure.</p></div></div>
+</div>
+</div>
+<div class="slide">
+<h2>8 · Key Notes — Interfaces</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><ul><li>Interface names start with <b>I</b> (<code>IPayable</code>)</li><li>Members are public automatically; no fields</li><li>An interface can inherit other interfaces</li><li>Since C# 8 an interface can provide a default method body</li><li>Coding against interfaces makes testing and swapping parts easy</li></ul></div>
+<div class="step-item" style="margin-top:12px"><div class="highlight-box"><p style="margin:0">“Can do” = interface. “Is a” = abstract class.</p></div></div>
+</div>
+</div>
+<div class="slide">
+<h2>8 · Quiz — Interfaces</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><h3>Q1. How many interfaces can one class implement?</h3><p>A) One &nbsp; B) Many &nbsp; C) None</p><details onclick="event.stopPropagation()" style="margin:6px 0 14px"><summary style="cursor:pointer;color:#176b59;font-weight:700">Show answer</summary><p><b>B</b>.</p></details></div>
+<div class="step-item" style="margin-top:12px"><h3>Q2. Which can hold shared code and fields for its children?</h3><p>A) Interface &nbsp; B) Abstract class &nbsp; C) Both equally</p><details onclick="event.stopPropagation()" style="margin:6px 0 14px"><summary style="cursor:pointer;color:#176b59;font-weight:700">Show answer</summary><p><b>B</b> — interfaces describe a contract.</p></details></div>
+</div>
+</div>
+<div class="slide">
+<h2>Ask the Class (1–4)</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><h3>1 · Class &amp; Object</h3><ul><li>Why is a class not an object? Give another blueprint/product pair.</li><li>What happens if two variables point to one object?</li></ul></div>
+<div class="step-item" style="margin-top:12px"><h3>2 · Fields vs Properties</h3><ul><li>Why not make every field public?</li><li>When would you choose a read-only property?</li></ul></div>
+<div class="step-item" style="margin-top:12px"><h3>3 · Methods</h3><ul><li>Why can't overloading differ only by return type?</li><li>What is the difference between a parameter and an argument?</li></ul></div>
+<div class="step-item" style="margin-top:12px"><h3>4 · Constructors</h3><ul><li>What happens if you declare only a parameterized constructor and then call <code>new Player()</code>?</li><li>Why use constructor chaining?</li></ul></div>
+</div>
+</div>
+<div class="slide">
+<h2>Ask the Class (5–8)</h2>
+<div class="animated-steps" onclick="revealNextStep(this)" style="cursor:pointer;">
+<div class="step-item" style="margin-top:12px"><h3>5 · Static vs Instance</h3><ul><li>Which things in a game would be static, and which instance?</li><li>What goes wrong with shared static state?</li></ul></div>
+<div class="step-item" style="margin-top:12px"><h3>6 · Encapsulation</h3><ul><li>What could go wrong if <code>Balance</code> were public?</li><li>Is a property the same as encapsulation?</li></ul></div>
+<div class="step-item" style="margin-top:12px"><h3>7 · Abstraction</h3><ul><li>Why can't an abstract class be created with new?</li><li>How is abstraction different from encapsulation?</li></ul></div>
+<div class="step-item" style="margin-top:12px"><h3>8 · Interfaces</h3><ul><li>Two classes need the same ability but share no parent. What do you use?</li><li>Interface or abstract class for Dog, Cat, Bird? For Payable?</li></ul></div>
+</div>
+</div>
+</div>
+<div class="controls">
+<button aria-label="Go to previous slide" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+<button aria-label="Go to next slide" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+</div>
+<div class="slide-number" id="slideNumber">1 / 22</div>
+<div class="toolbar row">
+<button id="slideMenuBtn" title="Slide Menu">📋 Menu</button>
+<button id="laserBtn" title="Toggle Laser Pointer">🔴 Laser</button>
+<button aria-label="Toggle fullscreen" id="fullscreenBtn" title="Toggle Fullscreen">
+<span style="font-size: 20px;">⛶</span>
+</button>
+</div>
+<div class="slide-menu" id="slideMenu">
+<div class="slide-menu-header">
+<span>Slide Navigation</span>
+<button class="slide-menu-close" onclick="toggleSlideMenu()">×</button>
+</div>
+<div class="slide-search">
+<input id="slideSearchInput" placeholder="Search slides..." type="text"/>
+</div>
+<div id="slideMenuItems"></div>
+</div>
+<div class="laser-pointer" id="laserPointer"></div>
+<script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let touchStartX = 0;
+        let touchEndX = 0;
+        let laserActive = false;
+
+        function revealNextStep(container) {
+            const steps = container.querySelectorAll('.step-item');
+            const hint = container.querySelector('.step-hint');
+            let revealed = false;
+            for (let i = 0; i < steps.length; i++) {
+                if (!steps[i].classList.contains('visible')) {
+                    steps[i].classList.add('visible');
+                    revealed = true;
+                    break;
+                }
+            }
+            const allVisible = Array.from(steps).every(step => step.classList.contains('visible'));
+            if (allVisible && hint) {
+                hint.classList.add('hidden');
+            }
+        }
+
+        function resetSteps(slide) {
+            const steps = slide.querySelectorAll('.step-item');
+            const hint = slide.querySelector('.step-hint');
+            steps.forEach(step => step.classList.remove('visible'));
+            if (hint) hint.classList.remove('hidden');
+        }
+
+        function initSlideMenu() {
+            const menuItems = document.getElementById('slideMenuItems');
+            slides.forEach((slide, index) => {
+                const title = slide.querySelector('h1, h2')?.textContent || `Slide ${index + 1}`;
+                const item = document.createElement('div');
+                item.className = 'slide-menu-item';
+                item.textContent = `${index + 1}. ${title}`;
+                item.onclick = () => {
+                    showSlide(index);
+                    toggleSlideMenu();
+                };
+                menuItems.appendChild(item);
+            });
+        }
+
+        function showSlide(n) {
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+                resetSteps(slide);
+            });
+            if (n >= totalSlides) currentSlide = totalSlides - 1;
+            else if (n < 0) currentSlide = 0;
+            else currentSlide = n;
+            const currentSlideElement = slides[currentSlide];
+            currentSlideElement.classList.add('active');
+            currentSlideElement.scrollTop = 0;
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            updateSlideNumber();
+            updateSlideMenuCurrent();
+        }
+
+        function updateSlideNumber() {
+            const slideNumberElement = document.getElementById('slideNumber');
+            if (slideNumberElement) {
+                slideNumberElement.textContent = `${currentSlide + 1} / ${totalSlides}`;
+            }
+        }
+
+        function updateSlideMenuCurrent() {
+            const menuItems = document.querySelectorAll('.slide-menu-item');
+            menuItems.forEach((item, index) => {
+                item.classList.toggle('current', index === currentSlide);
+            });
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        function toggleSlideMenu() {
+            const menu = document.getElementById('slideMenu');
+            menu.classList.toggle('active');
+        }
+        document.getElementById('slideMenuBtn').addEventListener('click', toggleSlideMenu);
+        document.getElementById('slideSearchInput').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const menuItems = document.querySelectorAll('.slide-menu-item');
+            menuItems.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                item.style.display = text.includes(searchTerm) ? 'block' : 'none';
+            });
+        });
+
+        function toggleLaser() {
+            laserActive = !laserActive;
+            const laserBtn = document.getElementById('laserBtn');
+            laserBtn.style.background = laserActive ? '#ff0000' : 'white';
+            laserBtn.style.color = laserActive ? 'white' : '#01278b';
+        }
+        document.getElementById('laserBtn').addEventListener('click', toggleLaser);
+        document.addEventListener('mousemove', (e) => {
+            if (laserActive) {
+                const laser = document.getElementById('laserPointer');
+                laser.classList.add('active');
+                laser.style.left = (e.clientX - 10) + 'px';
+                laser.style.top = (e.clientY - 10) + 'px';
+            } else {
+                document.getElementById('laserPointer').classList.remove('active');
+            }
+        });
+        document.addEventListener('click', (e) => {
+            const svg = e.target.closest('svg');
+            if (svg) {
+                e.stopPropagation();
+                svg.classList.toggle('zoomed');
+            }
+        });
+        document.getElementById('fullscreenBtn').addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log('Fullscreen error:', err);
+                    alert('Fullscreen mode is not supported or was denied. Try pressing F11 for browser fullscreen.');
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        });
+        document.addEventListener('fullscreenchange', () => {
+            const btn = document.getElementById('fullscreenBtn');
+            if (document.fullscreenElement) {
+                btn.textContent = '⛶ Exit';
+            } else {
+                btn.textContent = '⛶';
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT') return;
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                changeSlide(1);
+            }
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                changeSlide(-1);
+            }
+            if (e.key === 'Home') {
+                e.preventDefault();
+                showSlide(0);
+            }
+            if (e.key === 'End') {
+                e.preventDefault();
+                showSlide(totalSlides - 1);
+            }
+            if (e.key === 'Escape') {
+                document.getElementById('slideMenu').classList.remove('active');
+            }
+            if (e.key === 'l' || e.key === 'L') {
+                toggleLaser();
+            }
+            if (e.key === 'm' || e.key === 'M') {
+                toggleSlideMenu();
+            }
+        });
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            if (touchEndX < touchStartX - swipeThreshold) {
+                changeSlide(1);
+            }
+            if (touchEndX > touchStartX + swipeThreshold) {
+                changeSlide(-1);
+            }
+        }
+        showSlide(0);
+        initSlideMenu();
+        
+        document.addEventListener('click', (e) => {
+            const slideMenu = document.getElementById('slideMenu');
+            const slideMenuBtn = document.getElementById('slideMenuBtn');
+            if (!slideMenu.contains(e.target) && !slideMenuBtn.contains(e.target)) {
+                slideMenu.classList.remove('active');
+            }
+        });
+    </script>
+</div></body>
+</html>
