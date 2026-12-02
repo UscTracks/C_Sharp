@@ -1,0 +1,15 @@
+D:\collage\USC-Tracks\Usc-Tracks-NET\UscTracks-sec6\UscTracks-sec6\bin\Debug\net10.0\UscTracks-sec6.exe
+D:\collage\USC-Tracks\Usc-Tracks-NET\UscTracks-sec6\UscTracks-sec6\bin\Debug\net10.0\UscTracks-sec6.deps.json
+D:\collage\USC-Tracks\Usc-Tracks-NET\UscTracks-sec6\UscTracks-sec6\bin\Debug\net10.0\UscTracks-sec6.runtimeconfig.json
+D:\collage\USC-Tracks\Usc-Tracks-NET\UscTracks-sec6\UscTracks-sec6\bin\Debug\net10.0\UscTracks-sec6.dll
+D:\collage\USC-Tracks\Usc-Tracks-NET\UscTracks-sec6\UscTracks-sec6\bin\Debug\net10.0\UscTracks-sec6.pdb
+D:\collage\USC-Tracks\Usc-Tracks-NET\UscTracks-sec6\UscTracks-sec6\obj\Debug\net10.0\UscTracks-sec6.GeneratedMSBuildEditorConfig.editorconfig
+D:\collage\USC-Tracks\Usc-Tracks-NET\UscTracks-sec6\UscTracks-sec6\obj\Debug\net10.0\UscTracks-sec6.AssemblyInfoInputs.cache
+D:\collage\USC-Tracks\Usc-Tracks-NET\UscTracks-sec6\UscTracks-sec6\obj\Debug\net10.0\UscTracks-sec6.AssemblyInfo.cs
+D:\collage\USC-Tracks\Usc-Tracks-NET\UscTracks-sec6\UscTracks-sec6\obj\Debug\net10.0\UscTracks-sec6.csproj.CoreCompileInputs.cache
+D:\collage\USC-Tracks\Usc-Tracks-NET\UscTracks-sec6\UscTracks-sec6\obj\Debug\net10.0\UscTracks-sec6.dll
+D:\collage\USC-Tracks\Usc-Tracks-NET\UscTracks-sec6\UscTracks-sec6\obj\Debug\net10.0\refint\UscTracks-sec6.dll
+D:\collage\USC-Tracks\Usc-Tracks-NET\UscTracks-sec6\UscTracks-sec6\obj\Debug\net10.0\UscTracks-sec6.pdb
+D:\collage\USC-Tracks\Usc-Tracks-NET\UscTracks-sec6\UscTracks-sec6\obj\Debug\net10.0\UscTracks-sec6.genruntimeconfig.cache
+D:\collage\USC-Tracks\Usc-Tracks-NET\UscTracks-sec6\UscTracks-sec6\obj\Debug\net10.0\ref\UscTracks-sec6.dll
+D:\collage\USC-Tracks\Usc-Tracks-NET\UscTracks-sec6\UscTracks-sec6\obj\Debug\net10.0\UscTrack.90C56408.Up2Date
